@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <script is:inline>
+      (() => {
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        let saved;
+        try { saved = localStorage.getItem('anishka-theme'); } catch {}
+        function apply(theme) {
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#141517' : '#ffffff';
+          document.querySelector('.lamp')?.setAttribute('aria-pressed', String(theme === 'dark'));
+        }
+        apply(saved || (system.matches ? 'dark' : 'light'));
+        system.addEventListener('change', () => { if (!saved) apply(system.matches ? 'dark' : 'light'); });
+        document.addEventListener('DOMContentLoaded', () => {
+          const lamp = document.querySelector('.lamp');
+          apply(document.documentElement.dataset.theme);
+          lamp.addEventListener('click', () => {
+            saved = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            apply(saved);
+            try { localStorage.setItem('anishka-theme', saved); } catch {}
+          });
+        });
+      })();
+    </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body data-lang="en">
+    <slot />
+    <script is:inline src="./scripts/site.js"></script>
+  </body>
+</html>

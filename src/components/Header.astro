@@ -1,0 +1,37 @@
+---
+import LocalizedText from './LocalizedText.astro';
+import { profile } from '../data/site';
+---
+
+<header class="site-header" data-header>
+  <div class="header-profile">
+  <a class="identity" href="#top" aria-label="Anishka — home">
+    <span class="identity__name">Anishka</span>
+    <span class="identity__slash" aria-hidden="true">/</span>
+    <span class="identity__role"><LocalizedText text={profile.role} /></span>
+  </a>
+    <p class="header-location"><LocalizedText text={profile.location} /> <time data-zone={profile.timeZone}></time></p>
+  </div>
+
+  <nav class="site-nav" aria-label="Primary navigation">
+    <a href="#selected-work">Work</a>
+    <button type="button" class="nav-playground" data-show-view="playground">Playground</button>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="header-settings">
+    <button class="lamp" type="button" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M9 17c0-2-3-3-3-7a6 6 0 1 1 12 0c0 4-3 5-3 7zM10 20h4"/>
+        <path class="rays" d="M12 1V0M3 4l1 1m16 0 1-1M1 10h2m18 0h2"/>
+      </svg>
+      <span class="sr-only"><LocalizedText text={{en:'Dark theme',ru:'Тёмная тема'}} /></span>
+    </button>
+    <div class="language-switch" role="group" aria-label="Language">
+    <button type="button" data-language="en" aria-pressed="true">EN</button>
+    <span aria-hidden="true">/</span>
+    <button type="button" data-language="ru" aria-pressed="false">RU</button>
+    </div>
+  </div>
+</header>

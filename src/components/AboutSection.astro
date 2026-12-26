@@ -1,0 +1,56 @@
+---
+import LocalizedText from './LocalizedText.astro';
+import { profile } from '../data/site';
+import { experience, skills, languages } from '../data/profile-details';
+---
+
+<section class="about section-shell" id="about" aria-labelledby="about-title">
+  <div class="about__label mono">02 / About</div>
+  <div class="about__content">
+    <h2 id="about-title">
+      <span class="i18n i18n--en">Visual thinking,<br />digital form.</span>
+      <span class="i18n i18n--ru" lang="ru">Визуальное мышление,<br />цифровая форма.</span>
+    </h2>
+    <p><LocalizedText text={profile.about} /></p>
+    <section class="experience" aria-labelledby="experience-title">
+      <h3 id="experience-title" class="mono"><LocalizedText text={{ en: 'Experience', ru: 'Опыт' }} /></h3>
+      {experience.map(({role, label, summary}) => (
+        <article>
+          <header><h4><LocalizedText text={role} /></h4><span class="mono"><LocalizedText text={label} /></span></header>
+          <p><LocalizedText text={summary} /></p>
+        </article>
+      ))}
+    </section>
+    <div class="details">
+      <h3 class="mono"><LocalizedText text={{ en: 'Skills', ru: 'Навыки' }} /></h3>
+      <ul class="skills">
+        {skills.map(skill => <li><LocalizedText text={skill} /></li>)}
+      </ul>
+      <h3 class="mono"><LocalizedText text={{ en: 'Languages', ru: 'Языки' }} /></h3>
+      <ul class="languages">
+        {languages.map(({name, level}) => <li><LocalizedText text={name} /> <span class="level">· <LocalizedText text={level} /></span></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="about__aside mono">
+    <p><span class="i18n i18n--en">Current direction</span><span class="i18n i18n--ru" lang="ru">Текущий фокус</span></p>
+    <p>Product design<br />UX research<br />Analytics</p>
+  </div>
+</section>
+<style>
+  .experience { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 20px; }
+  .experience h3 { color: var(--muted); text-transform: uppercase; }
+  .experience article { margin-top: 18px; }
+  .experience header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+  .experience h4 { margin: 0; font-size: 16px; font-weight: 500; }
+  .experience header > span { color: var(--muted); }
+  .experience p { margin-top: 6px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+  .details { margin-top: 32px; }
+  .details h3 { color: var(--muted); text-transform: uppercase; }
+  .details ul { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 10px 0 0; font-size: 14px; }
+  .skills { gap: 7px; }
+  .skills li { padding: 4px 10px; border: 1px solid var(--line); border-radius: 5px; }
+  .skills + h3 { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .languages { gap: 8px 20px; }
+  .level { color: var(--muted); }
+</style>

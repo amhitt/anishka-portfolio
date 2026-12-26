@@ -1,0 +1,13 @@
+---
+import LocalizedText from './LocalizedText.astro';
+import { profile } from '../data/site';
+---
+<main class="hero" id="top">
+  <img src="./images/anishka-portrait.png" width="892" height="1194" alt="Anishka" fetchpriority="high" />
+  <h1>{profile.name}</h1>
+  <p><LocalizedText text={profile.positioning} /></p>
+  <a class="hero-contact" href={profile.telegram}>
+    <LocalizedText text={{ en: 'Get in touch', ru: 'Связаться' }} />
+    <span aria-hidden="true">↗</span>
+  </a>
+</main>

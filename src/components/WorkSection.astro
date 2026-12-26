@@ -1,0 +1,23 @@
+---
+import ProjectGrid from './ProjectGrid.astro';
+import ViewSwitch from './ViewSwitch.astro';
+import InfiniteCanvas from './InfiniteCanvas.astro';
+import { shots } from '../data/shots';
+import { workCards } from '../data/site';
+---
+
+<section class="work-section section-shell" id="selected-work" aria-labelledby="work-title">
+  <div class="section-heading">
+    <h2 id="work-title">
+      <span data-view-title="work">
+        <span class="i18n i18n--en">Selected work</span><span class="i18n i18n--ru" lang="ru">Избранные работы</span>
+      </span>
+      <span data-view-title="playground" hidden>
+        <span class="i18n i18n--en">Concepts and experiments</span><span class="i18n i18n--ru" lang="ru">Концепции и эксперименты</span>
+      </span>
+    </h2>
+    <ViewSwitch />
+  </div>
+  <ProjectGrid cards={workCards} view="work" />
+  <div data-view-panel="playground" hidden><InfiniteCanvas shots={shots} /></div>
+</section>

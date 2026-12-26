@@ -1,0 +1,24 @@
+---
+import LocalizedText from './LocalizedText.astro';
+import type { Card } from '../data/site';
+
+interface Props {
+  card: Card;
+  index: number;
+}
+
+const { card } = Astro.props;
+---
+
+<article class={`project-card project-card--${card.composition}`}>
+  <div class="project-card__visual" aria-label="Image placeholder">
+    <span class="project-card__status mono">
+      <span class="i18n i18n--en">Image pending</span><span class="i18n i18n--ru" lang="ru">Обложка позже</span>
+    </span>
+  </div>
+  <div class="project-card__meta">
+    <h3><LocalizedText text={card.title} /></h3>
+    <p class="mono"><LocalizedText text={card.category} /></p>
+    <p class="mono project-card__year">{card.year}</p>
+  </div>
+</article>

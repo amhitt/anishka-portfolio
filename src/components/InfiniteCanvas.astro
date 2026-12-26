@@ -1,0 +1,62 @@
+---
+import LocalizedText from './LocalizedText.astro';
+import type { Shot } from '../data/shots';
+interface Props { shots: Shot[] }
+const { shots } = Astro.props;
+---
+<design-canvas>
+  <div class="toolbar">
+    <div class="filters controls" role="group" aria-label="Category / Категория">
+      <button data-filter="all" aria-pressed="true"><LocalizedText text={{en:'All',ru:'Все'}} /></button>
+      <button data-filter="icon" aria-pressed="false"><LocalizedText text={{en:'Icons',ru:'Иконки'}} /></button>
+      <button data-filter="interface" aria-pressed="false"><LocalizedText text={{en:'Interfaces',ru:'Интерфейсы'}} /></button>
+    </div>
+    <div class="controls">
+      <button data-zoom="out" aria-label="Zoom out / Отдалить">−</button>
+      <button data-zoom="reset" aria-label="Reset view / Исходный вид">100%</button>
+      <button data-zoom="in" aria-label="Zoom in / Приблизить">+</button>
+    </div>
+  </div>
+  <div class="surface" tabindex="0" role="region" aria-label="Playground">
+    <div class="world">
+      {shots.map(s => <button class="shot" style={`left:${s.x}px;top:${s.y}px;width:${s.width}px`} data-src={s.src} data-kind={s.type} data-category={s.category}>
+        <img src={s.preview} alt="" draggable="false" loading="lazy" decoding="async" />
+        <span class="caption"><LocalizedText text={s.title} /></span>
+        <template><LocalizedText text={s.description} /></template>
+      </button>)}
+    </div>
+  </div>
+  <dialog aria-label="Playground">
+    <form method="dialog"><button autofocus><LocalizedText text={{en:'Close',ru:'Закрыть'}} /> ×</button></form>
+    <div class="media"></div><h3></h3><p class="description"></p>
+  </dialog>
+</design-canvas>
+<script src="../scripts/infinite-canvas.js"></script>
+<style>
+  design-canvas {display:block;border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden}
+  .toolbar {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);font:12px/1.45 var(--mono);color:var(--muted)}
+  .controls {display:flex;align-items:center;background:var(--surface);border-radius:8px;padding:2px}
+  .controls button,form button {padding:7px 10px;border-radius:6px;min-width:34px}
+  .controls button:hover,form button:hover {background:var(--line)}
+  .filters button[aria-pressed=true] {background:var(--paper);color:var(--ink);box-shadow:0 1px 3px #0001}
+  .toolbar {flex-wrap:wrap}
+  .surface {height:clamp(370px,65svh,740px);overflow:clip;position:relative;touch-action:none;user-select:none;cursor:grab}
+  .surface:active {cursor:grabbing}
+  .surface {
+    background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--muted) 32%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .world {position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+  .shot {position:absolute;text-align:left;cursor:grab}
+  .shot:active {cursor:grabbing}
+  .shot img {display:block;width:100%;height:auto;pointer-events:none;transition:transform .18s ease}
+  .caption {display:block;margin-top:8px;font:13px var(--mono);color:var(--muted)}
+  @media (hover:hover) { .shot:hover img {transform:translateY(-3px)} }
+  dialog {width:min(86vw,780px);max-height:92dvh;border:0;border-radius:16px;padding:18px 24px;color:var(--ink);background:var(--paper)}
+  dialog::backdrop {background:#15171bd6}
+  form {display:flex;justify-content:flex-end;font:13px var(--mono)}
+  .media :global(img),.media :global(video) {display:block;width:100%;height:64dvh;object-fit:contain}
+  dialog h3 {margin-top:14px;font-size:22px}
+  .description {margin-top:4px;color:var(--muted)}
+  @media (prefers-reduced-motion:no-preference) {dialog[open] {animation:open .18s ease-out} @keyframes open {from {opacity:0;transform:translateY(6px)}}}
+</style>

@@ -1,0 +1,33 @@
+---
+import { profile } from '../data/site';
+import LocalizedText from './LocalizedText.astro';
+---
+
+<footer class="footer section-shell" id="contact">
+  <div class="footer__top">
+    <p class="footer__kicker mono">03 / Contact</p>
+    <h2>
+      <span class="i18n i18n--en">Have a project<br />in mind?</span>
+      <span class="i18n i18n--ru" lang="ru">Есть проект<br />для меня?</span>
+    </h2>
+    <a class="footer__cta" href={profile.telegram} target="_blank" rel="noreferrer">
+      <span class="i18n i18n--en">Let’s talk</span><span class="i18n i18n--ru" lang="ru">Давайте обсудим</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <div class="footer__bottom mono">
+    <p>© 2026 Anishka</p>
+    <div class="footer__links" aria-label="Contact links">
+      <a href={profile.telegram} target="_blank" rel="noreferrer"><LocalizedText text={{ en: 'Telegram chat', ru: 'Личный Telegram' }} /></a>
+      {profile.socialLinks.map(({href, label}) => (
+        <a href={href} target="_blank" rel="noreferrer"><LocalizedText text={label} /></a>
+      ))}
+      <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      <span title="Link will be added later">LinkedIn</span>
+      <a href={profile.cv} target="_blank" rel="noreferrer">CV (PDF)</a>
+    </div>
+    <a href="#top">
+      <span class="i18n i18n--en">Back to top</span><span class="i18n i18n--ru" lang="ru">Наверх</span> ↑
+    </a>
+  </div>
+</footer>

@@ -1,0 +1,15 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import type { Card } from '../data/site';
+
+interface Props {
+  cards: Card[];
+  view: 'work' | 'playground';
+}
+
+const { cards, view } = Astro.props;
+---
+
+<div class="project-grid" data-view-panel={view} hidden={view === 'playground'}>
+  {cards.map((card, index) => <ProjectCard card={card} index={index} />)}
+</div>
